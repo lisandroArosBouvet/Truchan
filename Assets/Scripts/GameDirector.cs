@@ -42,8 +42,8 @@ public class GameDirector : MonoBehaviour
       Destroy(truchanContainer.transform.GetChild(0).gameObject);
     var truchanPrefab = Instantiate(level.truchanPrefab, truchanContainer.transform);
     var truchanAnimator = truchanPrefab.GetComponent<Animator>();
-    UnityAction resetAction = () => truchanAnimator.SetTrigger("reset");
-    waveSpawner.OnWaveFinished.AddListener(resetAction);
+    //UnityAction resetAction = () => truchanAnimator.SetTrigger("reset");
+    //waveSpawner.OnWaveFinished.AddListener(resetAction);
     waveSpawner.OnWaveCollectionFinished.AddListener(OnLevelFinished);
 
     // transicion y empieza nivel
@@ -58,7 +58,7 @@ public class GameDirector : MonoBehaviour
     yield return new WaitUntil(() => levelFinished || playerDied);
     
     // limpieza
-    waveSpawner.OnWaveFinished.RemoveListener(resetAction);
+    //waveSpawner.OnWaveFinished.RemoveListener(resetAction);
     waveSpawner.OnWaveCollectionFinished.RemoveListener(OnLevelFinished);
     buttonDestroyer.enabled = false;
     audioManager.StopAllMusic();
