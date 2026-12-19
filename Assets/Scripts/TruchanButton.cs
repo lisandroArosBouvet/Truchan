@@ -14,6 +14,7 @@ public class TruchanButton : MonoBehaviour
   [SerializeField] public AudioClip buttonDestroyedSound;
   public SpriteRenderer spriteRenderer;
   bool damageDealt = false;
+    bool isPressed = false;
   private void Awake()
   {
     durationTimer = duration;
@@ -27,7 +28,7 @@ public class TruchanButton : MonoBehaviour
   {
     durationTimer += Time.deltaTime;
     spriteRenderer.color = Color.Lerp(Color.white, Color.darkRed, Mathf.InverseLerp(0, duration, durationTimer));
-    if (durationTimer > duration && damageDealt == false)
+    if (durationTimer > duration && damageDealt == false && isPressed == false)
     {
       Utilities.DealDamageToPlayer(damage, true);
       damageDealt = true;
@@ -37,6 +38,7 @@ public class TruchanButton : MonoBehaviour
   }
   public virtual void OnPressed()
   {
+        isPressed = true;
         anim.SetTrigger("pressDissapear");
         pressParticle.transform.SetParent(null);
         pressParticle.Play();
