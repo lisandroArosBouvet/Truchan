@@ -16,3 +16,4 @@ MonoBehaviour:
   waves: {fileID: 11400000, guid: 8b1ece4e64b764e4a8d7905b981c9b4b, type: 2}
   truchanPrefab: {fileID: 8863250310455121892, guid: 2698923741d7ab3429dca1edc3d9260b, type: 3}
   nextLevel: {fileID: 11400000, guid: 263a8da3459b6e7429ee8b1a5a331f64, type: 2}
+  actTittle: Acto 1\nLevitacion

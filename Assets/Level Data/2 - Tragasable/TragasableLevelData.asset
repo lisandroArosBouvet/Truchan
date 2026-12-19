@@ -16,3 +16,4 @@ MonoBehaviour:
   waves: {fileID: 11400000, guid: 3225ffe047be3f5419615bdfcd2bc3e9, type: 2}
   truchanPrefab: {fileID: 8140941739354927754, guid: 4621022992669e84fb06ee778d69d166, type: 3}
   nextLevel: {fileID: 11400000, guid: 7984ef10d5fd30141bad56ed471aae2b, type: 2}
+  actTittle: Acto 2\nTragasable

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -22,6 +23,8 @@ public class GameDirector : MonoBehaviour
   [SerializeField] PlayerHealth health;
   bool levelFinished = false;
   bool playerDied = false;
+    [SerializeField] TextMeshProUGUI textTittle;
+    [SerializeField] Animator animTittle;
 
   private void Awake()
   {
@@ -35,6 +38,7 @@ public class GameDirector : MonoBehaviour
 
   IEnumerator ExecuteLevel(LevelData level)
   {
+        textTittle.text = level.actTittle;
     levelFinished = playerDied = false;
     health.RestoreAllHealth();
     // Preparacion de objetos del nivel
@@ -76,6 +80,7 @@ public class GameDirector : MonoBehaviour
       }
       else
       {
+                animTittle.Rebind();
         StartCoroutine(ExecuteLevel(level.nextLevel));
       }
     }

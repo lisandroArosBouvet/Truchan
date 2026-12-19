@@ -7,4 +7,5 @@ public class LevelData : ScriptableObject
   public ButtonWaveCollection waves;
   public GameObject truchanPrefab;
   public LevelData nextLevel;
+    public string actTittle;
 }

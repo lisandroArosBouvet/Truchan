@@ -16,3 +16,4 @@ MonoBehaviour:
   waves: {fileID: 11400000, guid: b76f780ca9abd0242be3456157ea6528, type: 2}
   truchanPrefab: {fileID: 1364778150357362501, guid: 4ce511f8919b68540aa970e559c6718c, type: 3}
   nextLevel: {fileID: 0}
+  actTittle: Acto 3\nTermotanque
