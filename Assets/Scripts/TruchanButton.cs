@@ -1,6 +1,9 @@
 using System;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using Random = System.Random;
 
 public class TruchanButton : MonoBehaviour
 {
@@ -15,6 +18,8 @@ public class TruchanButton : MonoBehaviour
   public SpriteRenderer spriteRenderer;
   bool damageDealt = false;
     bool isPressed = false;
+    [SerializeField] TextMeshProUGUI letter;
+
   private void Awake()
   {
     durationTimer = duration;
@@ -36,6 +41,12 @@ public class TruchanButton : MonoBehaviour
       OnButtonDestroyed?.Invoke(this);
     }
   }
+
+    public void RandomLetter(KeyCode code)
+    {
+        keyboardButton = code;
+        letter.text = keyboardButton.ToString().ToUpper();
+    }
   public virtual void OnPressed()
   {
         isPressed = true;

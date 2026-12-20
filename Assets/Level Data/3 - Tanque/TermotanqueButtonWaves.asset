@@ -19,24 +19,36 @@ MonoBehaviour:
     timeToPressAllButtons: 5
     timeUntilNextWave: 3
     buttonDamage: 5
+    normalRandomButtons: 2
+    holdRandomButtons: 0
+    quickRandomButtons: 0
   - spawnRandomButtons: 1
     randomButtonAmount: 4
     specificButtons: []
     timeToPressAllButtons: 4
     timeUntilNextWave: 0.5
     buttonDamage: 5
+    normalRandomButtons: 4
+    holdRandomButtons: 1
+    quickRandomButtons: 0
   - spawnRandomButtons: 1
     randomButtonAmount: 4
     specificButtons: []
     timeToPressAllButtons: 4
     timeUntilNextWave: 0.5
     buttonDamage: 5
+    normalRandomButtons: 2
+    holdRandomButtons: 0
+    quickRandomButtons: 0
   - spawnRandomButtons: 1
     randomButtonAmount: 4
     specificButtons: []
     timeToPressAllButtons: 4
     timeUntilNextWave: 5
     buttonDamage: 5
+    normalRandomButtons: 6
+    holdRandomButtons: 0
+    quickRandomButtons: 0
   - spawnRandomButtons: 0
     randomButtonAmount: 4
     specificButtons:
@@ -44,6 +56,9 @@ MonoBehaviour:
     timeToPressAllButtons: 10
     timeUntilNextWave: 3
     buttonDamage: 5
+    normalRandomButtons: 0
+    holdRandomButtons: 0
+    quickRandomButtons: 1
   - spawnRandomButtons: 0
     randomButtonAmount: 4
     specificButtons:
@@ -52,6 +67,9 @@ MonoBehaviour:
     timeToPressAllButtons: 4
     timeUntilNextWave: 3
     buttonDamage: 5
+    normalRandomButtons: 0
+    holdRandomButtons: 0
+    quickRandomButtons: 2
   - spawnRandomButtons: 0
     randomButtonAmount: 4
     specificButtons:
@@ -61,6 +79,9 @@ MonoBehaviour:
     timeToPressAllButtons: 4
     timeUntilNextWave: 3
     buttonDamage: 5
+    normalRandomButtons: 0
+    holdRandomButtons: 1
+    quickRandomButtons: 2
   - spawnRandomButtons: 0
     randomButtonAmount: 4
     specificButtons:
@@ -70,6 +91,9 @@ MonoBehaviour:
     timeToPressAllButtons: 4
     timeUntilNextWave: 1
     buttonDamage: 1
+    normalRandomButtons: 0
+    holdRandomButtons: 1
+    quickRandomButtons: 2
   - spawnRandomButtons: 0
     randomButtonAmount: 4
     specificButtons:
@@ -80,6 +104,9 @@ MonoBehaviour:
     timeToPressAllButtons: 6
     timeUntilNextWave: 0.5
     buttonDamage: 1
+    normalRandomButtons: 1
+    holdRandomButtons: 1
+    quickRandomButtons: 2
   - spawnRandomButtons: 0
     randomButtonAmount: 4
     specificButtons:
@@ -89,6 +116,9 @@ MonoBehaviour:
     timeToPressAllButtons: 5
     timeUntilNextWave: 0.5
     buttonDamage: 1
+    normalRandomButtons: 0
+    holdRandomButtons: 3
+    quickRandomButtons: 0
   - spawnRandomButtons: 0
     randomButtonAmount: 4
     specificButtons:
@@ -103,3 +133,6 @@ MonoBehaviour:
     timeToPressAllButtons: 5
     timeUntilNextWave: 0.5
     buttonDamage: 1
+    normalRandomButtons: 8
+    holdRandomButtons: 0
+    quickRandomButtons: 0

@@ -1,8 +1,10 @@
+using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
+using Random = UnityEngine.Random;
 
 public class WaveSpawner : MonoBehaviour
 {
@@ -12,8 +14,19 @@ public class WaveSpawner : MonoBehaviour
   [SerializeField] public UnityEvent OnWaveCollectionFinished;
   List<TruchanButton> currentWaveButtons = new();
   [SerializeField] AudioManager audioManager;
+    [SerializeField] bool allKeys = true;
+    [SerializeField] TruchanButton normalRandomButton;
+    [SerializeField] TruchanButton holdRandomButton;
+    [SerializeField] TruchanButton quickRandomButton;
+    [SerializeField] bool randomButtons = true;
   bool finishedWaveCollection;
-  private void Awake()
+    List<KeyCode> listLetter = new List<KeyCode>()
+    {
+        KeyCode.Q,KeyCode.W,KeyCode.E,KeyCode.R,KeyCode.T,KeyCode.Y,KeyCode.U,KeyCode.I ,KeyCode.O,KeyCode.P,
+    KeyCode.A,KeyCode.S,KeyCode.D,KeyCode.F,KeyCode.G,KeyCode.H,KeyCode.J,KeyCode.K,KeyCode.L,
+    KeyCode.Z,KeyCode.X,KeyCode.C,KeyCode.V,KeyCode.B,KeyCode.N,KeyCode.M
+    };
+    private void Awake()
   {
   }
 
@@ -38,33 +51,68 @@ public class WaveSpawner : MonoBehaviour
 
   private void SpawnButtonWave(ButtonWave buttonWave)
   {
-    currentWaveButtons = new();
-    if (buttonWave.spawnRandomButtons)
-    {
-      List<int> spawnedButtons = new();
-      for (int i = 0; i < buttonWave.randomButtonAmount; i++)
-      {
-        int? randomButtonIndex = null;
-        while (randomButtonIndex.HasValue == false || spawnedButtons.Contains(randomButtonIndex.Value))
+        if(randomButtons)
         {
-          randomButtonIndex = Random.Range(0, randomButtonPool.Count);
+            int allButtonsPossibles = 
+                buttonWave.normalRandomButtons + 
+                buttonWave.holdRandomButtons + 
+                buttonWave.quickRandomButtons;
+            System.Random rnd = new System.Random();
+            List<KeyCode> randomKeys = new List<KeyCode>();
+            randomKeys = listLetter
+                .OrderBy(b => rnd.Next())
+                .Take(allButtonsPossibles)
+                .ToList();
+
+            for (int i = 0; i < buttonWave.normalRandomButtons; i++)
+            {
+                var button = SpawnButton(buttonWave, normalRandomButton);
+                button.RandomLetter(randomKeys.First());
+                randomKeys.RemoveAt(0);
+            }
+            for (int i = 0; i < buttonWave.holdRandomButtons; i++)
+            {
+                var button = SpawnButton(buttonWave, holdRandomButton);
+                button.RandomLetter(randomKeys.First());
+                randomKeys.RemoveAt(0);
+            }
+            for (int i = 0; i < buttonWave.quickRandomButtons; i++)
+            {
+                var button = SpawnButton(buttonWave, quickRandomButton);
+                button.RandomLetter(randomKeys.First());
+                randomKeys.RemoveAt(0);
+            }
         }
-        spawnedButtons.Add(randomButtonIndex.Value);
-        if (spawnedButtons.Count == randomButtonPool.Count)
-          spawnedButtons.Clear();
-        SpawnButton(buttonWave, randomButtonPool[randomButtonIndex.Value]);
-      }
-    }
-    else
-    {
-      foreach (var buttonPrefab in buttonWave.specificButtons)
-      {
-        SpawnButton(buttonWave, buttonPrefab);
-      }
-    }
+        else
+        {
+            currentWaveButtons = new();
+            if (buttonWave.spawnRandomButtons)
+            {
+                List<int> spawnedButtons = new();
+                for (int i = 0; i < buttonWave.randomButtonAmount; i++)
+                {
+                    int? randomButtonIndex = null;
+                    while (randomButtonIndex.HasValue == false || spawnedButtons.Contains(randomButtonIndex.Value))
+                    {
+                        randomButtonIndex = Random.Range(0, randomButtonPool.Count);
+                    }
+                    spawnedButtons.Add(randomButtonIndex.Value);
+                    if (spawnedButtons.Count == randomButtonPool.Count)
+                        spawnedButtons.Clear();
+                    SpawnButton(buttonWave, randomButtonPool[randomButtonIndex.Value]);
+                }
+            }
+            else
+            {
+                foreach (var buttonPrefab in buttonWave.specificButtons)
+                {
+                    SpawnButton(buttonWave, buttonPrefab);
+                }
+            }
+        }
   }
 
-  private void SpawnButton(ButtonWave wave, TruchanButton buttonPrefab)
+  private TruchanButton SpawnButton(ButtonWave wave, TruchanButton buttonPrefab)
   {
     var spawnedButton = Instantiate(buttonPrefab);
     spawnedButton.duration = wave.timeToPressAllButtons;
@@ -79,6 +127,7 @@ public class WaveSpawner : MonoBehaviour
       Debug.LogWarning("Iterations exceeded when spawning button");
     currentWaveButtons.Add(spawnedButton);
     spawnedButton.OnButtonDestroyed.AddListener(OnButtonDestroyed);
+        return spawnedButton;
   }
 
   private void OnButtonDestroyed(TruchanButton obj)

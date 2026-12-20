@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 [Serializable]
 public class ButtonWave
@@ -10,4 +11,9 @@ public class ButtonWave
   public float timeToPressAllButtons = 0;
   public float timeUntilNextWave = 0;
   public int buttonDamage = 10;
+
+    [Header("Random")]
+    public int normalRandomButtons;
+    public int holdRandomButtons;
+    public int quickRandomButtons;
 }
