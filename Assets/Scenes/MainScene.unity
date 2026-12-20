@@ -627,6 +627,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2075949036}
+        m_TargetAssemblyTypeName: GameDirector, Assembly-CSharp
+        m_MethodName: OnEndTutorial
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnWaveCollectionFinished:
     m_PersistentCalls:
       m_Calls: []
@@ -3990,7 +4002,7 @@ MonoBehaviour:
   lowHealthSprite: {fileID: -8125396072592577425, guid: 9f88278ad73f88d4d9690d262d82c1d8, type: 3}
   damagedSprite: {fileID: -5562338293902082308, guid: 9f88278ad73f88d4d9690d262d82c1d8, type: 3}
   deathSprite: {fileID: -3762220641795791127, guid: 9f88278ad73f88d4d9690d262d82c1d8, type: 3}
-  damagePortraitDuration: 1
+  PortraitDuration: 1
   OnDeath:
     m_PersistentCalls:
       m_Calls:

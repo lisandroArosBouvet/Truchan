@@ -8,18 +8,19 @@ using Random = UnityEngine.Random;
 
 public class WaveSpawner : MonoBehaviour
 {
-  [SerializeField] List<BoxCollider2D> buttonSpawnZones;
-  [SerializeField] List<TruchanButton> randomButtonPool;
-  [SerializeField] public UnityEvent OnWaveFinished;
-  [SerializeField] public UnityEvent OnWaveCollectionFinished;
-  List<TruchanButton> currentWaveButtons = new();
-  [SerializeField] AudioManager audioManager;
+    [SerializeField] List<BoxCollider2D> buttonSpawnZones;
+    [SerializeField] List<TruchanButton> randomButtonPool;
+    [SerializeField] public UnityEvent OnWaveFinished;
+    [SerializeField] public UnityEvent OnWaveCollectionFinished;
+    List<TruchanButton> currentWaveButtons = new();
+    [SerializeField] AudioManager audioManager;
     [SerializeField] bool allKeys = true;
     [SerializeField] TruchanButton normalRandomButton;
     [SerializeField] TruchanButton holdRandomButton;
     [SerializeField] TruchanButton quickRandomButton;
     [SerializeField] bool randomButtons = true;
-  bool finishedWaveCollection;
+    bool finishedWaveCollection;
+    bool isTutorial = true;
     List<KeyCode> listLetter = new List<KeyCode>()
     {
         KeyCode.Q,KeyCode.W,KeyCode.E,KeyCode.R,KeyCode.T,KeyCode.Y,KeyCode.U,KeyCode.I ,KeyCode.O,KeyCode.P,
@@ -27,35 +28,35 @@ public class WaveSpawner : MonoBehaviour
     KeyCode.Z,KeyCode.X,KeyCode.C,KeyCode.V,KeyCode.B,KeyCode.N,KeyCode.M
     };
     private void Awake()
-  {
-  }
-
-  public IEnumerator SpawnWaveCollection(ButtonWaveCollection waveCollection)
-  {
-    for (int i = 0; i < waveCollection.waves.Count; i++)
     {
-      var wave = waveCollection.waves[i];    
-      SpawnButtonWave(wave);
-      yield return new WaitUntil(() => currentWaveButtons.Any() == false);
-      if (i != waveCollection.waves.Count - 1)
-      {
-        OnWaveFinished?.Invoke();
-        yield return new WaitForSeconds(wave.timeUntilNextWave);
-      }
     }
-    OnWaveCollectionFinished?.Invoke();
-  }
-  private void Update()
-  {
-  }
 
-  private void SpawnButtonWave(ButtonWave buttonWave)
-  {
-        if(randomButtons)
+    public IEnumerator SpawnWaveCollection(ButtonWaveCollection waveCollection)
+    {
+        for (int i = 0; i < waveCollection.waves.Count; i++)
         {
-            int allButtonsPossibles = 
-                buttonWave.normalRandomButtons + 
-                buttonWave.holdRandomButtons + 
+            var wave = waveCollection.waves[i];
+            SpawnButtonWave(wave);
+            yield return new WaitUntil(() => currentWaveButtons.Any() == false);
+            if (i != waveCollection.waves.Count - 1)
+            {
+                OnWaveFinished?.Invoke();
+                yield return new WaitForSeconds(wave.timeUntilNextWave);
+            }
+        }
+        OnWaveCollectionFinished?.Invoke();
+    }
+    private void Update()
+    {
+    }
+
+    private void SpawnButtonWave(ButtonWave buttonWave)
+    {
+        if (randomButtons)
+        {
+            int allButtonsPossibles =
+                buttonWave.normalRandomButtons +
+                buttonWave.holdRandomButtons +
                 buttonWave.quickRandomButtons;
             System.Random rnd = new System.Random();
             List<KeyCode> randomKeys = new List<KeyCode>();
@@ -110,60 +111,62 @@ public class WaveSpawner : MonoBehaviour
                 }
             }
         }
-  }
-
-  private TruchanButton SpawnButton(ButtonWave wave, TruchanButton buttonPrefab)
-  {
-    var spawnedButton = Instantiate(buttonPrefab);
-    spawnedButton.duration = wave.timeToPressAllButtons;
-    spawnedButton.damage = wave.buttonDamage;
-    int iterations = 0;
-    while (iterations < 15 && IsButtonOverlappingOtherButtons(spawnedButton))
-    {
-      spawnedButton.transform.position = GetRandomPositionInBounds(buttonSpawnZones[Random.Range(0, buttonSpawnZones.Count)].bounds);
-      iterations++;
     }
-    if (iterations == 15)
-      Debug.LogWarning("Iterations exceeded when spawning button");
-    currentWaveButtons.Add(spawnedButton);
-    spawnedButton.OnButtonDestroyed.AddListener(OnButtonDestroyed);
+
+    private TruchanButton SpawnButton(ButtonWave wave, TruchanButton buttonPrefab)
+    {
+        var spawnedButton = Instantiate(buttonPrefab);
+        spawnedButton.duration = isTutorial? 999999999:  wave.timeToPressAllButtons;
+        spawnedButton.damage = isTutorial? 0:  wave.buttonDamage;
+        int iterations = 0;
+        while (iterations < 15 && IsButtonOverlappingOtherButtons(spawnedButton))
+        {
+            spawnedButton.transform.position = GetRandomPositionInBounds(buttonSpawnZones[Random.Range(0, buttonSpawnZones.Count)].bounds);
+            iterations++;
+        }
+        if (iterations == 15)
+            Debug.LogWarning("Iterations exceeded when spawning button");
+        currentWaveButtons.Add(spawnedButton);
+        spawnedButton.OnButtonDestroyed.AddListener(OnButtonDestroyed);
         return spawnedButton;
-  }
-
-  private void OnButtonDestroyed(TruchanButton obj)
-  {
-    currentWaveButtons.Remove(obj);
-    audioManager.PlaySFX(obj.buttonDestroyedSound);
- 
-  }
-
-  private bool IsButtonOverlappingOtherButtons(TruchanButton button)
-  {
-    var sprite = button.GetComponent<SpriteRenderer>();
-    var buttonsInScene = Object.FindObjectsByType<TruchanButton>(FindObjectsSortMode.InstanceID).Where(x => !x.Equals(button));
-    foreach (var buttonInScene in buttonsInScene)
-    {
-      var buttonInSceneSprite = buttonInScene.GetComponent<SpriteRenderer>();
-      if (sprite.bounds.Intersects(buttonInSceneSprite.bounds))
-      {
-        return true;
-      }
     }
-    return false;
-  }
+
+    private void OnButtonDestroyed(TruchanButton obj)
+    {
+        currentWaveButtons.Remove(obj);
+        audioManager.PlaySFX(obj.buttonDestroyedSound);
+
+    }
+
+    private bool IsButtonOverlappingOtherButtons(TruchanButton button)
+    {
+        var sprite = button.GetComponent<SpriteRenderer>();
+        var buttonsInScene = Object.FindObjectsByType<TruchanButton>(FindObjectsSortMode.InstanceID).Where(x => !x.Equals(button));
+        foreach (var buttonInScene in buttonsInScene)
+        {
+            var buttonInSceneSprite = buttonInScene.GetComponent<SpriteRenderer>();
+            if (sprite.bounds.Intersects(buttonInSceneSprite.bounds))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
 
 
-  private Vector3 GetRandomPositionInBounds(Bounds bounds)
-  {
-    return new Vector3(
-            Random.Range(bounds.min.x, bounds.max.x),
-            Random.Range(bounds.min.y, bounds.max.y),
-            Random.Range(bounds.min.z, bounds.max.z)
-        );
-  }
+    private Vector3 GetRandomPositionInBounds(Bounds bounds)
+    {
+        return new Vector3(
+                Random.Range(bounds.min.x, bounds.max.x),
+                Random.Range(bounds.min.y, bounds.max.y),
+                Random.Range(bounds.min.z, bounds.max.z)
+            );
+    }
 
-  private void OnButtonDestroyed()
-  {
+    private void OnButtonDestroyed()
+    {
 
-  }
+    }
+
+    internal void IsntTutorial() => isTutorial = false;
 }

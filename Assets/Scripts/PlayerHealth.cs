@@ -12,7 +12,8 @@ public class PlayerHealth : MonoBehaviour
   [SerializeField] Sprite lowHealthSprite;
   [SerializeField] Sprite damagedSprite;
   [SerializeField] Sprite deathSprite;
-  [SerializeField] float damagePortraitDuration = 1f;
+  [SerializeField] float 
+        PortraitDuration = 1f;
   [SerializeField] UnityEvent OnDeath;
   [SerializeField] UnityEvent OnDamageTaken;
   [SerializeField] float invulnerabilityTime = 1f;

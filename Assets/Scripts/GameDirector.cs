@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -23,6 +24,7 @@ public class GameDirector : MonoBehaviour
   [SerializeField] PlayerHealth health;
   bool levelFinished = false;
   bool playerDied = false;
+    bool isTutorial = true;
     [SerializeField] TextMeshProUGUI textTittle;
     [SerializeField] Animator animTittle;
 
@@ -55,11 +57,16 @@ public class GameDirector : MonoBehaviour
     truchanAnimator.SetBool("start", true);
     audioManager.PlayMusic(level.music);
     yield return new WaitForSeconds(waitBeforeFirstWave);
-    buttonDestroyer.enabled = true;
-    StartCoroutine(waveSpawner.SpawnWaveCollection(level.waves));
 
-    // esperamos a que el jugador gane o pierda
-    yield return new WaitUntil(() => levelFinished || playerDied);
+        buttonDestroyer.enabled = true;
+        StartCoroutine(waveSpawner.SpawnWaveCollection(level.waves));
+
+
+        yield return new WaitUntil(() => isTutorial == false);
+        waveSpawner.IsntTutorial();
+        buttonDestroyer.IsntTutorial();
+        // esperamos a que el jugador gane o pierda
+        yield return new WaitUntil(() => levelFinished || playerDied);
     
     // limpieza
     //waveSpawner.OnWaveFinished.RemoveListener(resetAction);
@@ -102,13 +109,7 @@ public class GameDirector : MonoBehaviour
     }
 
   }
-  public void OnPlayerDeath()
-  {
-    playerDied = true;
-  }
-
-  public void OnLevelFinished()
-  {
-    levelFinished = true;
-  }
+    public void OnPlayerDeath() => playerDied = true;
+    public void OnLevelFinished() => levelFinished = true;
+    public void OnEndTutorial() => isTutorial = false;
 }

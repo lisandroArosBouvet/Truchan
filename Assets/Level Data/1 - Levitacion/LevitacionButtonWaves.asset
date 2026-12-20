@@ -19,7 +19,7 @@ MonoBehaviour:
     timeToPressAllButtons: 10
     timeUntilNextWave: 4
     buttonDamage: 5
-    normalRandomButtons: 2
+    normalRandomButtons: 6
     holdRandomButtons: 0
     quickRandomButtons: 0
   - spawnRandomButtons: 1
