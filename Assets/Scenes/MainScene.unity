@@ -648,6 +648,9 @@ MonoBehaviour:
   holdRandomButton: {fileID: 6764569583621466023, guid: 9cb1a0d51c3af854fb866d9d4b424467, type: 3}
   quickRandomButton: {fileID: 8680230498560170702, guid: b3f15970a404def48ae628350d6d88a3, type: 3}
   randomButtons: 1
+  damageToNotPressAllButtons: 12
+  audioService: {fileID: 41481872}
+  wrongButtonPressedClip: {fileID: 8300000, guid: 4b0f9b4f828e9a9479328b91a758cf28, type: 3}
 --- !u!4 &172315345
 Transform:
   m_ObjectHideFlags: 0
@@ -5783,7 +5786,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03c5c6167f092ca4d9abd2a031cd1cad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  wrongButtonPressedDamage: 10
+  wrongButtonPressedDamage: 4
   invulnerabilityTime: 1
   hands: {fileID: 289813422}
   defaultSprite: {fileID: 21300000, guid: 7225b2fd25a9ded4b8e692358df69d74, type: 3}

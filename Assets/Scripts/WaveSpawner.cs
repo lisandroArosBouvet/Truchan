@@ -19,8 +19,11 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] TruchanButton holdRandomButton;
     [SerializeField] TruchanButton quickRandomButton;
     [SerializeField] bool randomButtons = true;
+    [SerializeField] int damageToNotPressAllButtons = 12;
     bool finishedWaveCollection;
     bool isTutorial = true;
+    [SerializeField] AudioManager audioService;
+    [SerializeField] AudioClip wrongButtonPressedClip;
     List<KeyCode> listLetter = new List<KeyCode>()
     {
         KeyCode.Q,KeyCode.W,KeyCode.E,KeyCode.R,KeyCode.T,KeyCode.Y,KeyCode.U,KeyCode.I ,KeyCode.O,KeyCode.P,
@@ -37,13 +40,37 @@ public class WaveSpawner : MonoBehaviour
         {
             var wave = waveCollection.waves[i];
             SpawnButtonWave(wave);
-            yield return new WaitUntil(() => currentWaveButtons.Any() == false);
+
+            // Espera hasta que se presionen todos los botones O se agote el tiempo (lo que pase primero)
+            float elapsed = 0f;
+            while (elapsed < wave.timeToPressAllButtons && currentWaveButtons.Any())
+            {
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            // Si acá todavía quedan botones, es porque se acabó el tiempo (no porque los presionó todos)
+            if (currentWaveButtons.Any())
+            {
+                Utilities.DealDamageToPlayer(damageToNotPressAllButtons);
+                audioService.PlaySFX(wrongButtonPressedClip);
+
+                foreach (var btn in currentWaveButtons)
+                {
+                    if (btn != null)
+                        Destroy(btn.gameObject);
+                }
+
+                i--; // repite la misma wave
+            }
+
             if (i != waveCollection.waves.Count - 1)
             {
                 OnWaveFinished?.Invoke();
                 yield return new WaitForSeconds(wave.timeUntilNextWave);
             }
         }
+
         OnWaveCollectionFinished?.Invoke();
     }
     private void Update()
@@ -54,6 +81,7 @@ public class WaveSpawner : MonoBehaviour
     {
         if (randomButtons)
         {
+            currentWaveButtons = new();
             int allButtonsPossibles =
                 buttonWave.normalRandomButtons +
                 buttonWave.holdRandomButtons +
@@ -135,7 +163,6 @@ public class WaveSpawner : MonoBehaviour
     {
         currentWaveButtons.Remove(obj);
         audioManager.PlaySFX(obj.buttonDestroyedSound);
-
     }
 
     private bool IsButtonOverlappingOtherButtons(TruchanButton button)

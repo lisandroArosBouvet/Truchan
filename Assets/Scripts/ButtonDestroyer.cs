@@ -75,5 +75,5 @@ public class ButtonDestroyer : MonoBehaviour
 
     }
 
-    internal void IsntTutorial() => isTutorial = false;
+    internal void IsntTutorial() => isTutorial=false;
 }

@@ -17,7 +17,7 @@ MonoBehaviour:
     randomButtonAmount: 2
     specificButtons: []
     timeToPressAllButtons: 10
-    timeUntilNextWave: 4
+    timeUntilNextWave: 0.5
     buttonDamage: 5
     normalRandomButtons: 6
     holdRandomButtons: 0

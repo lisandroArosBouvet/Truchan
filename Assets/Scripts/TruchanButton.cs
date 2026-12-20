@@ -33,13 +33,13 @@ public class TruchanButton : MonoBehaviour
   {
     durationTimer += Time.deltaTime;
     spriteRenderer.color = Color.Lerp(Color.white, Color.darkRed, Mathf.InverseLerp(0, duration, durationTimer));
-    if (durationTimer > duration && damageDealt == false && isPressed == false)
-    {
-      Utilities.DealDamageToPlayer(damage, true);
-      damageDealt = true;
-      Destroy(gameObject);
-      OnButtonDestroyed?.Invoke(this);
-    }
+    //if (durationTimer > duration && damageDealt == false && isPressed == false)
+    //{
+    //  //Utilities.DealDamageToPlayer(damage, true);
+    //  damageDealt = true;
+    //  Destroy(gameObject);
+    //  OnButtonDestroyed?.Invoke(this);
+    //}
   }
 
     public void RandomLetter(KeyCode code)
@@ -55,7 +55,7 @@ public class TruchanButton : MonoBehaviour
         pressParticle.Play();
         Destroy(pressParticle, 2.5f);
         Destroy(gameObject, .5f);
-        OnButtonDestroyed?.Invoke(this);
+        OnButtonDestroyed.Invoke(this);
   }
 
   private void OnDestroy()
